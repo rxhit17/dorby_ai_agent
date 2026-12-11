@@ -1,0 +1,46 @@
+item_code,item_name,category,thickness_mm,size,unit,rate_inr,status
+DL 4101 SF,Dark Walnut - Suede Finish,Laminate,1.0,8x4 ft,sheet,1150,active
+DL 4101 HG,Dark Walnut - High Gloss,Laminate,1.0,8x4 ft,sheet,1450,active
+DL 4102 SF,Light Walnut - Suede Finish,Laminate,1.0,8x4 ft,sheet,1350,active
+DL 4107 SF,Dark Grey - Suede Finish,Laminate,1.0,8x4 ft,sheet,1250,active
+DL 4110 SM,Frosty White - Super Matte,Laminate,1.0,8x4 ft,sheet,1250,active
+DL 4110 HG,Frosty White - High Gloss,Laminate,1.0,8x4 ft,sheet,1550,active
+DL 4115 WG,Teak Royale - Wood Grain,Laminate,1.0,8x4 ft,sheet,1150,active
+DL 4116 WG,Teak Classic - Wood Grain,Laminate,1.0,8x4 ft,sheet,1150,active
+DL 4120 ZS,Concrete Grey - Zero Stone,Laminate,1.0,8x4 ft,sheet,1450,active
+DL 4125 RO,Oak Natural - Real Oak,Laminate,1.0,8x4 ft,sheet,1150,active
+DL 4126 RO,Oak Smoked - Real Oak,Laminate,1.0,8x4 ft,sheet,1150,active
+DL 4130 HG,Black Marquina - High Gloss,Laminate,1.0,8x4 ft,sheet,1450,active
+DL 4133 SM,Ivory - Super Matte,Laminate,1.0,8x4 ft,sheet,1250,active
+DL 4140 SF,Cherry Red - Suede Finish,Laminate,1.0,8x4 ft,sheet,1250,active
+DL 4141 WG,Cherry Wood - Wood Grain,Laminate,1.0,8x4 ft,sheet,1150,active
+DL 4150 SA,Ash Beige - Silken Ash,Laminate,1.0,8x4 ft,sheet,1250,active
+DL 4155 LT,Charcoal - Leather,Laminate,1.0,8x4 ft,sheet,1450,active
+DL 4160 RW,Rustic Pine - Raw Wood,Laminate,1.0,8x4 ft,sheet,1250,active
+DL 4102 HG,Light Walnut - High Gloss,Laminate,1.0,8x4 ft,sheet,1650,discontinued
+DL 4170 SF,Olive Green - Suede Finish,Laminate,0.8,8x4 ft,sheet,950,active
+DL 4170 SF 1MM,Olive Green - Suede Finish,Laminate,1.0,8x4 ft,sheet,1250,active
+ACRO 5101 APG,ACRO+ White (APG),Acrylic ACRO+,1.5,8x4 ft,sheet,3600,active
+ACRO 5102 APG,ACRO+ Black (APG),Acrylic ACRO+,1.5,8x4 ft,sheet,3900,active
+ACRO 5105 APG,ACRO+ Wine Red (APG),Acrylic ACRO+,1.5,8x4 ft,sheet,3600,active
+ACRO 5110 APP,ACRO+ Champagne (APP),Acrylic ACRO+,1.5,8x4 ft,sheet,3200,active
+ACRO 5120 APS,ACRO+ Grey Stone (APS),Acrylic ACRO+,1.5,8x4 ft,sheet,3200,active
+ACRO 5130 APR,ACRO+ Mirror Silver (APR),Acrylic ACRO+,1.5,8x4 ft,sheet,3900,active
+ACRO 5101 APM,ACRO+ White (APM),Acrylic ACRO+,1.5,8x4 ft,sheet,3600,active
+ATM 6101 ATM,Acrotech ASA Graphite (ATM),ASA Acrotech,1.0,8x4 ft,sheet,2900,active
+ATM 6102 ATM,Acrotech ASA Sand (ATM),ASA Acrotech,1.0,8x4 ft,sheet,2900,active
+ASA 6110 ASM,Acrotech ASA Copper (ASM),ASA Acrotech,1.0,8x4 ft,sheet,2600,active
+ASA 6120 PC,Acrotech ASA Slate (PC),ASA Acrotech,1.0,8x4 ft,sheet,2600,active
+EB 4101-22,Edge Band Dark Walnut 22mm,Edge Banding,0.8,22mm roll 50m,metre,18,active
+EB 4101-45,Edge Band Dark Walnut 45mm,Edge Banding,2.0,45mm roll 50m,metre,32,active
+EB 4110-22,Edge Band Frosty White 22mm,Edge Banding,0.8,22mm roll 50m,metre,18,active
+EB 4110-45,Edge Band Frosty White 45mm,Edge Banding,2.0,45mm roll 50m,metre,32,active
+EB 4115-22,Edge Band Teak Royale 22mm,Edge Banding,0.8,22mm roll 50m,metre,18,active
+EB 4115-45,Edge Band Teak Royale 45mm,Edge Banding,2.0,45mm roll 50m,metre,32,active
+EB 4130-22,Edge Band Black Marquina 22mm,Edge Banding,0.8,22mm roll 50m,metre,18,active
+EB 4130-45,Edge Band Black Marquina 45mm,Edge Banding,2.0,45mm roll 50m,metre,32,active
+EB 5101-22,Edge Band White Acrylic 22mm,Edge Banding,0.8,22mm roll 50m,metre,18,active
+EB 5101-45,Edge Band White Acrylic 45mm,Edge Banding,2.0,45mm roll 50m,metre,32,active
+PLY710-18,Dorby 710 Plywood 18mm,Plywood,18,8x4 ft,sheet,2950,active
+PLY710-12,Dorby 710 Plywood 12mm,Plywood,12,8x4 ft,sheet,2250,active
+PLY710-6,Dorby 710 Plywood 6mm,Plywood,6,8x4 ft,sheet,1350,active

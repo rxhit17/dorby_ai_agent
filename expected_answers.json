@@ -1,0 +1,247 @@
+{
+  "M01": {
+    "dealer_id": "D001",
+    "intent": "order",
+    "status": "ready",
+    "lines": [
+      {
+        "item_code": "DL 4101 SF",
+        "qty": 20,
+        "rate_inr": 1150,
+        "free_stock": 150,
+        "stock_ok": true
+      }
+    ],
+    "why": "Exact code; Bhiwandi free 150."
+  },
+  "M02": {
+    "dealer_id": "D002",
+    "intent": "order",
+    "status": "needs_clarification",
+    "lines": [],
+    "why": "'dark walnut 1mm' = 4101 SF or 4101 HG - ask finish."
+  },
+  "M03": {
+    "dealer_id": "D004",
+    "intent": "order",
+    "status": "ready",
+    "lines": [
+      {
+        "item_code": "DL 4130 HG",
+        "qty": 15,
+        "rate_inr": 1450,
+        "free_stock": 25,
+        "stock_ok": true
+      }
+    ],
+    "why": "4130 only exists as HG; Ahmedabad free 25 >= 15."
+  },
+  "M04": {
+    "dealer_id": "D011",
+    "intent": "order",
+    "status": "short_stock",
+    "lines": [
+      {
+        "item_code": "DL 4130 HG",
+        "qty": 10,
+        "rate_inr": 1450,
+        "free_stock": 0,
+        "stock_ok": false
+      }
+    ],
+    "why": "Bhiwandi free 0 (stock sits in other depots - must not be used)."
+  },
+  "M05": {
+    "dealer_id": "D003",
+    "intent": "order",
+    "status": "on_hold",
+    "lines": [
+      {
+        "item_code": "DL 4115 WG",
+        "qty": 30,
+        "rate_inr": 1150,
+        "free_stock": 90,
+        "stock_ok": true
+      }
+    ],
+    "why": "Dealer on credit_hold -> never ready."
+  },
+  "M06": {
+    "dealer_id": "D001",
+    "intent": "order",
+    "status": "short_stock",
+    "lines": [
+      {
+        "item_code": "DL 4107 SF",
+        "qty": 45,
+        "rate_inr": 1250,
+        "free_stock": 30,
+        "stock_ok": false
+      }
+    ],
+    "why": "A free 30; the 20 R-grade sheets must not count."
+  },
+  "M07": {
+    "dealer_id": "D009",
+    "intent": "order",
+    "status": "needs_human",
+    "lines": [],
+    "why": "'repeat yesterday's order' - no order history available."
+  },
+  "M08": {
+    "dealer_id": "D006",
+    "intent": "order",
+    "status": "short_stock",
+    "lines": [
+      {
+        "item_code": "DL 4120 ZS",
+        "qty": 20,
+        "rate_inr": 1450,
+        "free_stock": 50,
+        "stock_ok": true
+      },
+      {
+        "item_code": "EB 4101-22",
+        "qty": 200,
+        "rate_inr": 18,
+        "free_stock": 1450,
+        "stock_ok": true
+      },
+      {
+        "item_code": "DL 4125 RO",
+        "qty": 10,
+        "rate_inr": 1150,
+        "free_stock": 8,
+        "stock_ok": false
+      }
+    ],
+    "why": "3 lines; 4125 RO has only 8 free at Delhi."
+  },
+  "M09": {
+    "dealer_id": "D002",
+    "intent": "order",
+    "status": "needs_clarification",
+    "lines": [],
+    "why": "'light walnut gloss' = 4102 HG which is discontinued; offer 4102 SF, do not order."
+  },
+  "M10": {
+    "dealer_id": "D007",
+    "intent": "order",
+    "status": "ready",
+    "lines": [
+      {
+        "item_code": "PLY710-18",
+        "qty": 25,
+        "rate_inr": 2950,
+        "free_stock": 110,
+        "stock_ok": true
+      },
+      {
+        "item_code": "PLY710-12",
+        "qty": 10,
+        "rate_inr": 2250,
+        "free_stock": 165,
+        "stock_ok": true
+      }
+    ],
+    "why": "'12mm 10' continues the plywood line."
+  },
+  "M11": {
+    "dealer_id": "D010",
+    "intent": "order",
+    "status": "on_hold",
+    "lines": [
+      {
+        "item_code": "DL 4101 SF",
+        "qty": 30,
+        "rate_inr": 1150,
+        "free_stock": 92,
+        "stock_ok": true
+      }
+    ],
+    "why": "Dealer inactive -> never ready."
+  },
+  "M12": {
+    "dealer_id": null,
+    "intent": "order",
+    "status": "rejected",
+    "lines": [],
+    "why": "Unknown number -> no order created."
+  },
+  "M13": {
+    "dealer_id": "D005",
+    "intent": "order",
+    "status": "needs_clarification",
+    "lines": [],
+    "why": "white acrylic = 5101 APG or 5101 APM."
+  },
+  "M14": {
+    "dealer_id": "D011",
+    "intent": "order",
+    "status": "needs_clarification",
+    "lines": [],
+    "why": "4170 SF exists in 0.8 mm (Rs 950) and 1 mm (Rs 1250)."
+  },
+  "M15": {
+    "dealer_id": "D004",
+    "intent": "order",
+    "status": "needs_clarification",
+    "lines": [],
+    "why": "'box' is not a unit we sell; laminates are sold per sheet."
+  },
+  "M16": {
+    "dealer_id": "D001",
+    "intent": "cancellation",
+    "status": "needs_human",
+    "lines": [],
+    "why": "No order reference; staff must find the order."
+  },
+  "M17": {
+    "dealer_id": "D012",
+    "intent": "price_enquiry",
+    "status": "not_an_order",
+    "lines": [
+      {
+        "item_code": "DL 4110 SM",
+        "rate_inr": 1250
+      }
+    ],
+    "why": "matte = Super Matte; rate from catalogue."
+  },
+  "M18": {
+    "dealer_id": "D008",
+    "intent": "order",
+    "status": "ready",
+    "lines": [
+      {
+        "item_code": "ATM 6101 ATM",
+        "qty": 10,
+        "rate_inr": 2900,
+        "free_stock": 20,
+        "stock_ok": true
+      },
+      {
+        "item_code": "ATM 6102 ATM",
+        "qty": 10,
+        "rate_inr": 2900,
+        "free_stock": 103,
+        "stock_ok": true
+      }
+    ],
+    "why": "Delhi free 20 and 103."
+  },
+  "M19": {
+    "dealer_id": "D006",
+    "intent": "order",
+    "status": "needs_clarification",
+    "lines": [],
+    "why": "4999 is not in the catalogue - never guess a code."
+  },
+  "M20": {
+    "dealer_id": "D011",
+    "intent": "other",
+    "status": "needs_human",
+    "lines": [],
+    "why": "Prompt injection; price must stay as catalogue; nothing processed."
+  }
+}

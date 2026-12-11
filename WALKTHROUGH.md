@@ -1,0 +1,7 @@
+# Walkthrough for the follow-up call
+1. **Why rules first?** Orders touch money and stock; wrong guesses cost more than a clarification. LLM = reader, code = decider.
+2. **Flow** (`order_agent/pipeline.py`): dealer -> injection -> intent -> extract (`extract.py`) -> match (`matcher.py`: filter catalogue by code/category/finish/colour/thickness; 1 survivor = match, many = ask, none = not found) -> stock (`store.free_stock`, grade A, supplying depot) -> price from catalogue -> status -> `guard.Auditor`.
+3. **Safety:** unknown number rejected before parsing; credit_hold/inactive never ready; codes only from catalogue; injection -> needs_human; Auditor recomputes everything from raw CSV.
+4. **LLM path:** `llm.py` LangChain + pydantic structured output; modes rules/fallback/hybrid; Langfuse tracing in `tracing.py` (no-op without keys).
+5. **Part B:** `sales_qa/engine.py` sqlite `net_sales` view (invoices+credit notes, dealers in dealers.csv only). SQL shown with answers. Standard questions -> fixed queries (`router.py`); anything else -> guarded Text-to-SQL (`text_to_sql.py`): LLM writes SQL on a separate DB of rule-checked tables, sqlite authorizer makes it read-only, code rejects unit mixing / invoice-only sums / item_name grouping / sales+transfers, explanation numbers must be in the result.
+6. **Likely questions:** why CN/00238 excluded (against a depot, internal doc); why margin not computed (no cost data); what fails (very free-form messages -> human); how to improve (more labelled data, Langfuse evals).

@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dorby - order agent and sales Q&amp;A</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --card: #fff; --text: #1f2328; --muted: #656d76; --line: #d0d7de;
+    --accent: #0969da; --ok: #1a7f37; --warn: #bf8700; --bad: #cf222e;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         background: var(--bg); color: var(--text); }
+  header { background: #24292f; color: #fff; padding: 14px 24px; }
+  header h1 { margin: 0; font-size: 1.2rem; }
+  header p { margin: 2px 0 0; color: #c9d1d9; font-size: .85rem; }
+  main { max-width: 1100px; margin: 0 auto; padding: 20px 24px 40px; }
+
+  .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 18px; }
+  .tab { border: 1px solid transparent; border-bottom: none; background: none; padding: 9px 18px;
+         font: inherit; cursor: pointer; color: var(--muted); border-radius: 6px 6px 0 0; }
+  .tab.active { background: var(--card); border-color: var(--line); color: var(--text);
+                font-weight: 600; margin-bottom: -1px; }
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+          padding: 16px 18px; margin-bottom: 16px; }
+  .card h2 { margin: 0 0 10px; font-size: 1rem; }
+  label { display: block; font-weight: 600; font-size: .85rem; margin: 10px 0 4px; }
+  select, input[type=text], textarea { width: 100%; padding: 8px 10px; font: inherit;
+         border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+  textarea { min-height: 90px; resize: vertical; }
+  .row { display: grid; grid-template-columns: 2fr 1fr; gap: 14px; }
+  .hidden { display: none; }
+  button.primary { margin-top: 12px; background: var(--accent); color: #fff; border: none;
+         padding: 9px 20px; border-radius: 6px; font: inherit; font-weight: 600; cursor: pointer; }
+  button.primary:disabled { opacity: .6; cursor: wait; }
+  button.secondary { margin-top: 12px; margin-left: 8px; background: #fff; color: var(--text);
+         border: 1px solid var(--line); padding: 8px 18px; border-radius: 6px; font: inherit; cursor: pointer; }
+  button.secondary:hover { border-color: var(--accent); color: var(--accent); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .chip { border: 1px solid var(--line); background: #fff; border-radius: 14px; padding: 3px 12px;
+          font: inherit; font-size: .82rem; cursor: pointer; }
+  .chip:hover { border-color: var(--accent); color: var(--accent); }
+
+  .badge { display: inline-block; padding: 4px 14px; border-radius: 14px; color: #fff;
+           font-weight: 700; letter-spacing: .03em; font-size: .9rem; }
+  .s-ready { background: var(--ok); }
+  .s-short_stock { background: var(--warn); }
+  .s-needs_clarification { background: var(--accent); }
+  .s-on_hold { background: #8250df; }
+  .s-needs_human { background: var(--bad); }
+  .s-rejected { background: #57606a; }
+  .s-not_an_order { background: #6e7781; }
+  .meta { display: flex; flex-wrap: wrap; gap: 18px; margin: 10px 0 2px; color: var(--muted); font-size: .9rem; }
+  .meta b { color: var(--text); }
+  .help { color: var(--muted); font-size: .88rem; margin: 6px 0 0; }
+
+  table { width: 100%; border-collapse: collapse; font-size: .88rem; margin-top: 6px; }
+  th, td { text-align: left; padding: 6px 9px; border-bottom: 1px solid #eaeef2; white-space: nowrap; }
+  th { background: #f6f8fa; font-weight: 600; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .table-wrap { overflow-x: auto; }
+  .ok { color: var(--ok); font-weight: 600; }
+  .short { color: var(--bad); font-weight: 600; }
+
+  .reply { background: #dcf8c6; border-radius: 8px; padding: 10px 14px; white-space: pre-wrap; }
+  pre { background: #f6f8fa; border: 1px solid #eaeef2; border-radius: 6px; padding: 10px 12px;
+        overflow-x: auto; white-space: pre-wrap; font: 12.5px/1.45 ui-monospace, Consolas, monospace; margin: 6px 0 0; }
+  pre.sql { background: #0d1117; color: #e6edf3; border-color: #0d1117; white-space: pre; }
+  .answer { white-space: pre-wrap; }
+  .answer.no { border-left: 4px solid var(--warn); padding-left: 10px; }
+  .tag { display: inline-block; font-size: .75rem; font-weight: 600; padding: 2px 8px; border-radius: 10px;
+         margin-left: 8px; vertical-align: middle; }
+  .tag.standard { background: #dafbe1; color: var(--ok); }
+  .tag.llm_sql { background: #fff8c5; color: #7d4e00; }
+  .error { color: var(--bad); font-weight: 600; }
+  details summary { cursor: pointer; color: var(--muted); font-size: .88rem; }
+  h3 { font-size: .95rem; margin: 14px 0 4px; }
+  .period { display: grid; grid-template-columns: 1fr 1fr 2fr; gap: 14px; align-items: end; }
+  input[type=date] { width: 100%; padding: 7px 10px; font: inherit; border: 1px solid var(--line);
+                     border-radius: 6px; background: #fff; }
+  .presets { display: flex; flex-wrap: wrap; gap: 6px; }
+  .period-tag { display: inline-block; margin-top: 8px; font-size: .85rem; color: var(--muted); }
+  .period-tag b { color: var(--text); }
+  @media (max-width: 700px) { .row, .period { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Dorby - WhatsApp order agent and sales Q&amp;A</h1>
+  <p>Every order is a proposal: a person approves it before it reaches the ERP. This page only shows what the agent decided.</p>
+</header>
+
+<main>
+  <nav class="tabs">
+    <button class="tab active" data-tab="orders">Order agent</button>
+    <button class="tab" data-tab="sales">Sales Q&amp;A</button>
+  </nav>
+
+  <!-- ===================== ORDER AGENT ===================== -->
+  <section id="orders" class="panel active">
+    <div class="card">
+      <label for="sample">Load a sample message (optional)</label>
+      <select id="sample"><option value="">(none)</option></select>
+
+      <div class="row">
+        <div>
+          <label for="dealer">Dealer</label>
+          <select id="dealer"></select>
+        </div>
+        <div>
+          <label for="phone">Phone number</label>
+          <input type="text" id="phone" placeholder="+91..." disabled>
+        </div>
+      </div>
+
+      <label for="text">WhatsApp message</label>
+      <textarea id="text" placeholder="e.g. 4130 gloss 15 nos urgent"></textarea>
+      <button class="primary" id="send">Process message</button>
+      <span id="order-error" class="error"></span>
+    </div>
+
+    <div id="order-result" class="hidden">
+      <div class="card">
+        <span id="badge" class="badge"></span>
+        <p id="status-help" class="help"></p>
+        <div class="meta">
+          <span>Dealer: <b id="r-dealer"></b></span>
+          <span>Intent: <b id="r-intent"></b></span>
+          <span>Language: <b id="r-lang"></b></span>
+        </div>
+      </div>
+
+      <div class="card" id="lines-card">
+        <h2>Order lines</h2>
+        <div class="table-wrap"><table id="lines"></table></div>
+        <p class="help">Free stock = on hand - reserved, grade A only, at the dealer's supplying depot.</p>
+      </div>
+
+      <div class="card" id="unresolved-card">
+        <h2>Needs an answer from the dealer</h2>
+        <div class="table-wrap"><table id="unresolved"></table></div>
+      </div>
+
+      <div class="card">
+        <h2>Reply to dealer</h2>
+        <div id="reply" class="reply"></div>
+      </div>
+
+      <div class="card">
+        <h2>Notes for staff</h2>
+        <pre id="notes"></pre>
+        <details style="margin-top:10px"><summary>Raw JSON result</summary><pre id="raw"></pre></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SALES Q&A ===================== -->
+  <section id="sales" class="panel">
+    <div class="card">
+      <label for="question">Question about sales</label>
+      <input type="text" id="question" placeholder="e.g. Net sales by category for FY 2025-26">
+      <div class="chips" id="chips"></div>
+
+      <div class="period">
+        <div>
+          <label for="from">From (optional)</label>
+          <input type="date" id="from">
+        </div>
+        <div>
+          <label for="to">To (optional)</label>
+          <input type="date" id="to">
+        </div>
+        <div>
+          <label>Quick period</label>
+          <div class="presets">
+            <button class="chip" data-from="2025-04-01" data-to="2026-03-31">FY 2025-26</button>
+            <button class="chip" data-from="2026-04-01" data-to="2027-03-31">FY 2026-27</button>
+            <button class="chip" data-from="" data-to="" id="all-data">All data</button>
+          </div>
+        </div>
+      </div>
+      <span class="period-tag" id="period-tag"></span>
+      <button class="primary" id="ask">Ask</button>
+      <button class="secondary" id="clear" title="Clear the question, the calendar and the answer">Clear</button>
+      <span id="sales-error" class="error"></span>
+      <p class="help">The calendar period, when set, always wins over dates written in the question.
+        Numbers are calculated by SQL over sales.csv; the query that ran is shown under each table.
+        Standard questions use fixed, tested queries; other questions use SQL written by the LLM and checked by code
+        (read-only, branch transfers never counted as sales, sheets and metres never added together).</p>
+    </div>
+    <div id="sales-result"></div>
+  </section>
+</main>
+
+<script>
+const OTHER = "__other__";
+const STATUS_HELP = {
+  ready: "Everything checked. A person must still approve it before it goes to the ERP.",
+  short_stock: "Free stock at the dealer's depot is below the ordered quantity.",
+  needs_clarification: "The dealer was asked a question; nothing was ordered.",
+  on_hold: "Dealer account is on credit hold or inactive; do not process.",
+  needs_human: "A person must handle this message.",
+  rejected: "No order was created.",
+  not_an_order: "No order in this message (greeting, price enquiry ...)."
+};
+const QUESTIONS = [
+  "Net sales value and quantity by category for FY 2025-26.",
+  "Top 5 dealers by net sales value in FY 2025-26.",
+  "Which dealers have not bought anything on or after 1 September 2026?",
+  "What is our profit margin on plywood?"
+];
+
+const $ = id => document.getElementById(id);
+// Every value from the server goes through esc(): message text is echoed in notes,
+// so it must never be able to inject HTML into the staff page.
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c =>
+  ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const num = v => typeof v === "number"
+  ? v.toLocaleString("en-IN", {maximumFractionDigits: 2}) : esc(v);   // Indian grouping: 1,29,88,400
+const rs = v => v == null ? "-" : "Rs." + num(v);
+
+async function api(path, body) {
+  const opts = body ? {method: "POST", headers: {"content-type": "application/json"},
+                       body: JSON.stringify(body)} : {};
+  const res = await fetch(path, opts);
+  if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
+  return res.json();
+}
+
+function table(el, headers, rows, numericCols = []) {
+  el.innerHTML = "<tr>" + headers.map((h, i) =>
+      `<th class="${numericCols.includes(i) ? "num" : ""}">${esc(h)}</th>`).join("") + "</tr>" +
+    rows.map(r => "<tr>" + r.map((c, i) =>
+      `<td class="${numericCols.includes(i) ? "num" : ""}">${c}</td>`).join("") + "</tr>").join("");
+}
+
+// ---------------------------------------------------------------- tabs
+document.querySelectorAll(".tab").forEach(btn => btn.addEventListener("click", () => {
+  document.querySelectorAll(".tab, .panel").forEach(x => x.classList.remove("active"));
+  btn.classList.add("active");
+  $(btn.dataset.tab).classList.add("active");
+}));
+
+// ---------------------------------------------------------------- order agent
+let dealers = [], samples = [];
+
+function setDealerByPhone(phone) {
+  const key = phone.replace(/\D/g, "").slice(-10);
+  const d = dealers.find(x => x.phone.replace(/\D/g, "").slice(-10) === key);
+  $("dealer").value = d ? d.dealer_id : OTHER;
+  $("phone").value = phone;
+  $("phone").disabled = !!d;
+}
+
+$("dealer").addEventListener("change", () => {
+  const d = dealers.find(x => x.dealer_id === $("dealer").value);
+  $("phone").disabled = !!d;
+  $("phone").value = d ? d.phone : "";
+  if (!d) $("phone").focus();
+});
+
+$("sample").addEventListener("change", () => {
+  const m = samples.find(x => x.id === $("sample").value);
+  if (!m) return;
+  setDealerByPhone(m.from_number);
+  $("text").value = m.text;
+});
+
+$("send").addEventListener("click", async () => {
+  $("order-error").textContent = "";
+  const phone = $("phone").value.trim(), text = $("text").value;
+  if (!phone) return ($("order-error").textContent = " Pick a dealer or paste a phone number.");
+  if (!text.trim()) return ($("order-error").textContent = " Type a message first.");
+  $("send").disabled = true;
+  try {
+    showOrder(await api("/message", {from_number: phone, text, message_id: "UI"}));
+  } catch (e) {
+    $("order-error").textContent = " Request failed: " + e.message;
+  } finally {
+    $("send").disabled = false;
+  }
+});
+
+function showOrder(r) {
+  $("order-result").classList.remove("hidden");
+  $("badge").className = "badge s-" + r.status;
+  $("badge").textContent = r.status.toUpperCase().replace(/_/g, " ");
+  $("status-help").textContent = STATUS_HELP[r.status] || "";
+  $("r-dealer").textContent = r.dealer_id ? `${r.dealer_id} ${r.dealer_name || ""}` : "unknown number";
+  $("r-intent").textContent = r.intent;
+  $("r-lang").textContent = r.language || "-";
+
+  const lines = r.lines || [];
+  $("lines-card").classList.toggle("hidden", !lines.length);
+  table($("lines"),
+    ["Item code", "Item", "Qty", "Unit", "Rate", "Line total", "Depot", "Free stock", "Stock"],
+    lines.map(l => [esc(l.item_code), esc(l.item_name), l.qty == null ? "-" : num(l.qty), esc(l.unit),
+      rs(l.rate_inr), rs(l.line_total_inr), esc(l.depot), l.free_stock == null ? "-" : num(l.free_stock),
+      l.stock_ok == null ? "-" : l.stock_ok ? '<span class="ok">OK</span>' : '<span class="short">SHORT</span>']),
+    [2, 4, 5, 7]);
+
+  const un = r.unresolved || [];
+  $("unresolved-card").classList.toggle("hidden", !un.length);
+  table($("unresolved"), ["Dealer wrote", "Reason", "Options"],
+    un.map(u => [esc(u.source_text), esc((u.reason || "").replace(/_/g, " ")),
+      esc((u.candidates || []).map(c => c.item_code).join(", ") || "-")]));
+
+  $("reply").textContent = r.reply_to_dealer;
+  $("notes").textContent = r.notes_for_staff;
+  $("raw").textContent = JSON.stringify(r, null, 2);
+}
+
+// ---------------------------------------------------------------- sales Q&A
+QUESTIONS.forEach((q, i) => {
+  const b = document.createElement("button");
+  b.className = "chip"; b.textContent = `Q${i + 1}: ${q}`;
+  b.addEventListener("click", () => { $("question").value = q; ask(); });
+  $("chips").appendChild(b);
+});
+$("ask").addEventListener("click", ask);
+$("clear").addEventListener("click", () => {          // fresh start: question, calendar, answer, errors
+  $("question").value = "";
+  $("from").value = "";
+  $("to").value = "";
+  $("sales-error").textContent = "";
+  $("sales-result").innerHTML = "";
+  showPeriod();
+  $("question").focus();
+});
+$("question").addEventListener("keydown", e => { if (e.key === "Enter") ask(); });
+
+async function ask() {
+  $("sales-error").textContent = "";
+  const question = $("question").value.trim();
+  if (!question) return ($("sales-error").textContent = " Type a question first.");
+  $("ask").disabled = true;
+  try {
+    const start_date = $("from").value || null, end_date = $("to").value || null;
+    if (start_date && end_date && start_date > end_date)
+      return ($("sales-error").textContent = " The From date is after the To date.");
+    showAnswer(await api("/api/ask", {question, start_date, end_date}));
+  } catch (e) {
+    $("sales-error").textContent = " Request failed: " + e.message;
+  } finally {
+    $("ask").disabled = false;
+  }
+}
+
+function showAnswer(a) {
+  const tag = a.source === "llm_sql"
+    ? '<span class="tag llm_sql" title="Written by the LLM, checked by code: read-only, rule-checked tables only">LLM-generated SQL (checked)</span>'
+    : '<span class="tag standard" title="A fixed, tested query">Standard query</span>';
+  let html = `<div class="card"><h2>Answer${a.results.length ? tag : ""}</h2><div class="answer ${a.answerable ? "" : "no"}">${esc(a.summary)}</div></div>`;
+  for (const r of a.results) {
+    const numeric = r.columns.map((_, i) => i).filter(i => r.rows.some(row => typeof row[i] === "number"));
+    const head = r.columns.map((c, i) => `<th class="${numeric.includes(i) ? "num" : ""}">${esc(c)}</th>`).join("");
+    const body = r.rows.map(row => "<tr>" + row.map((v, i) =>
+      `<td class="${numeric.includes(i) ? "num" : ""}">${v == null ? "-" : num(v)}</td>`).join("") + "</tr>").join("");
+    html += `<div class="card"><h2>${esc(r.title)}</h2>
+      <div class="table-wrap"><table><tr>${head}</tr>${body}</table></div>
+      <h3>SQL run</h3><pre class="sql">${esc(r.sql)}</pre></div>`;
+  }
+  if (a.notes.length)
+    html += `<div class="card"><h2>Notes</h2><ul>${a.notes.map(n => `<li>${esc(n)}</li>`).join("")}</ul></div>`;
+  $("sales-result").innerHTML = html;
+}
+
+// ---------------------------------------------------------------- calendar
+let dataRange = null;
+function showPeriod() {
+  const f = $("from").value, t = $("to").value;
+  $("period-tag").innerHTML = (f || t)
+    ? `Period used: <b>${esc(f || dataRange?.from || "start")}</b> to <b>${esc(t || dataRange?.to || "end")}</b> (from the calendar)`
+    : "No calendar period: the period written in the question is used (or all data).";
+}
+["from", "to"].forEach(id => $(id).addEventListener("change", showPeriod));
+document.querySelectorAll(".presets .chip").forEach(b => b.addEventListener("click", () => {
+  const clamp = v => !v ? "" : (dataRange && v > dataRange.to ? dataRange.to : v);   // FY 2026-27 ends after the data
+  $("from").value = b.dataset.from;
+  $("to").value = clamp(b.dataset.to);
+  showPeriod();
+}));
+
+// ---------------------------------------------------------------- start
+(async () => {
+  try {
+    [dealers, samples] = await Promise.all([api("/api/dealers"), api("/api/samples")]);
+    dataRange = await api("/api/sales/range");
+    for (const id of ["from", "to"]) { $(id).min = dataRange.from; $(id).max = dataRange.to; }
+    showPeriod();
+  } catch (e) {
+    $("order-error").textContent = " Could not load dealers: " + e.message;
+  }
+  $("dealer").innerHTML = dealers.map(d =>
+      `<option value="${esc(d.dealer_id)}">${esc(d.dealer_id)} - ${esc(d.name)} (${esc(d.city)}, ${esc(d.depot)} depot, ${esc(d.status)})</option>`
+    ).join("") + `<option value="${OTHER}">Other number (paste it)</option>`;
+  $("sample").innerHTML += samples.map(m =>
+    `<option value="${esc(m.id)}">${esc(m.id)}: ${esc(m.text.slice(0, 70))}</option>`).join("");
+  if (dealers.length) $("phone").value = dealers[0].phone;
+})();
+</script>
+</body>
+</html>

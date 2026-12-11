@@ -1,0 +1,180 @@
+item_code,depot,grade,on_hand,reserved
+DL 4101 SF,Bhiwandi,A,150,0
+DL 4101 SF,Ahmedabad,A,97,5
+DL 4101 SF,Delhi,A,88,5
+DL 4101 SF,Delhi,R,5,0
+DL 4101 HG,Bhiwandi,A,60,0
+DL 4101 HG,Bhiwandi,R,2,0
+DL 4101 HG,Ahmedabad,A,137,10
+DL 4101 HG,Delhi,A,20,0
+DL 4101 HG,Delhi,R,5,0
+DL 4102 SF,Bhiwandi,A,75,5
+DL 4102 SF,Bhiwandi,R,5,0
+DL 4102 SF,Ahmedabad,A,147,0
+DL 4102 SF,Delhi,A,11,0
+DL 4107 SF,Bhiwandi,A,40,10
+DL 4107 SF,Ahmedabad,A,25,5
+DL 4107 SF,Ahmedabad,R,2,0
+DL 4107 SF,Delhi,A,116,0
+DL 4110 SM,Bhiwandi,A,80,0
+DL 4110 SM,Ahmedabad,A,171,0
+DL 4110 SM,Delhi,A,155,0
+DL 4110 HG,Bhiwandi,A,41,10
+DL 4110 HG,Bhiwandi,R,2,0
+DL 4110 HG,Ahmedabad,A,69,0
+DL 4110 HG,Ahmedabad,R,5,0
+DL 4110 HG,Delhi,A,175,0
+DL 4115 WG,Bhiwandi,A,90,0
+DL 4115 WG,Ahmedabad,A,102,0
+DL 4115 WG,Delhi,A,54,5
+DL 4115 WG,Delhi,R,5,0
+DL 4116 WG,Bhiwandi,A,54,10
+DL 4116 WG,Bhiwandi,R,2,0
+DL 4116 WG,Ahmedabad,A,164,0
+DL 4116 WG,Ahmedabad,R,2,0
+DL 4116 WG,Delhi,A,67,0
+DL 4120 ZS,Bhiwandi,A,143,5
+DL 4120 ZS,Bhiwandi,R,5,0
+DL 4120 ZS,Ahmedabad,A,149,10
+DL 4120 ZS,Ahmedabad,R,2,0
+DL 4120 ZS,Delhi,A,50,0
+DL 4125 RO,Bhiwandi,A,130,0
+DL 4125 RO,Bhiwandi,R,2,0
+DL 4125 RO,Ahmedabad,A,12,0
+DL 4125 RO,Delhi,A,8,0
+DL 4126 RO,Bhiwandi,A,152,10
+DL 4126 RO,Ahmedabad,A,97,10
+DL 4126 RO,Ahmedabad,R,5,0
+DL 4126 RO,Delhi,A,135,0
+DL 4130 HG,Bhiwandi,A,0,0
+DL 4130 HG,Ahmedabad,A,25,0
+DL 4130 HG,Delhi,A,75,0
+DL 4130 HG,Delhi,R,2,0
+DL 4133 SM,Bhiwandi,A,116,5
+DL 4133 SM,Ahmedabad,A,128,0
+DL 4133 SM,Delhi,A,160,0
+DL 4140 SF,Bhiwandi,A,39,0
+DL 4140 SF,Ahmedabad,A,138,0
+DL 4140 SF,Ahmedabad,R,5,0
+DL 4140 SF,Delhi,A,153,10
+DL 4141 WG,Bhiwandi,A,4,0
+DL 4141 WG,Ahmedabad,A,92,0
+DL 4141 WG,Delhi,A,14,0
+DL 4150 SA,Bhiwandi,A,145,0
+DL 4150 SA,Ahmedabad,A,124,0
+DL 4150 SA,Delhi,A,32,0
+DL 4150 SA,Delhi,R,2,0
+DL 4155 LT,Bhiwandi,A,67,10
+DL 4155 LT,Bhiwandi,R,5,0
+DL 4155 LT,Ahmedabad,A,70,0
+DL 4155 LT,Ahmedabad,R,5,0
+DL 4155 LT,Delhi,A,79,5
+DL 4155 LT,Delhi,R,2,0
+DL 4160 RW,Bhiwandi,A,112,10
+DL 4160 RW,Bhiwandi,R,5,0
+DL 4160 RW,Ahmedabad,A,30,0
+DL 4160 RW,Delhi,A,16,0
+DL 4102 HG,Bhiwandi,A,0,0
+DL 4102 HG,Bhiwandi,R,5,0
+DL 4102 HG,Ahmedabad,A,0,0
+DL 4102 HG,Ahmedabad,R,5,0
+DL 4102 HG,Delhi,A,0,0
+DL 4170 SF,Bhiwandi,A,18,0
+DL 4170 SF,Ahmedabad,A,58,0
+DL 4170 SF,Delhi,A,84,0
+DL 4170 SF 1MM,Bhiwandi,A,45,0
+DL 4170 SF 1MM,Bhiwandi,R,2,0
+DL 4170 SF 1MM,Ahmedabad,A,138,10
+DL 4170 SF 1MM,Delhi,A,62,10
+DL 4170 SF 1MM,Delhi,R,2,0
+ACRO 5101 APG,Bhiwandi,A,12,0
+ACRO 5101 APG,Ahmedabad,A,168,5
+ACRO 5101 APG,Ahmedabad,R,2,0
+ACRO 5101 APG,Delhi,A,108,10
+ACRO 5101 APG,Delhi,R,2,0
+ACRO 5102 APG,Bhiwandi,A,13,0
+ACRO 5102 APG,Ahmedabad,A,15,0
+ACRO 5102 APG,Ahmedabad,R,2,0
+ACRO 5102 APG,Delhi,A,86,0
+ACRO 5105 APG,Bhiwandi,A,49,10
+ACRO 5105 APG,Ahmedabad,A,35,0
+ACRO 5105 APG,Ahmedabad,R,2,0
+ACRO 5105 APG,Delhi,A,71,0
+ACRO 5105 APG,Delhi,R,2,0
+ACRO 5110 APP,Bhiwandi,A,19,0
+ACRO 5110 APP,Bhiwandi,R,2,0
+ACRO 5110 APP,Ahmedabad,A,140,0
+ACRO 5110 APP,Delhi,A,166,0
+ACRO 5110 APP,Delhi,R,5,0
+ACRO 5120 APS,Bhiwandi,A,23,0
+ACRO 5120 APS,Ahmedabad,A,104,10
+ACRO 5120 APS,Ahmedabad,R,2,0
+ACRO 5120 APS,Delhi,A,54,0
+ACRO 5120 APS,Delhi,R,2,0
+ACRO 5130 APR,Bhiwandi,A,42,0
+ACRO 5130 APR,Bhiwandi,R,2,0
+ACRO 5130 APR,Ahmedabad,A,30,0
+ACRO 5130 APR,Delhi,A,73,10
+ACRO 5130 APR,Delhi,R,2,0
+ACRO 5101 APM,Bhiwandi,A,39,5
+ACRO 5101 APM,Ahmedabad,A,55,0
+ACRO 5101 APM,Delhi,A,80,0
+ATM 6101 ATM,Bhiwandi,A,40,0
+ATM 6101 ATM,Bhiwandi,R,2,0
+ATM 6101 ATM,Ahmedabad,A,14,0
+ATM 6101 ATM,Ahmedabad,R,5,0
+ATM 6101 ATM,Delhi,A,20,0
+ATM 6102 ATM,Bhiwandi,A,17,0
+ATM 6102 ATM,Bhiwandi,R,5,0
+ATM 6102 ATM,Ahmedabad,A,17,0
+ATM 6102 ATM,Delhi,A,103,0
+ASA 6110 ASM,Bhiwandi,A,148,0
+ASA 6110 ASM,Bhiwandi,R,5,0
+ASA 6110 ASM,Ahmedabad,A,158,10
+ASA 6110 ASM,Delhi,A,168,5
+ASA 6110 ASM,Delhi,R,5,0
+ASA 6120 PC,Bhiwandi,A,66,5
+ASA 6120 PC,Ahmedabad,A,61,10
+ASA 6120 PC,Delhi,A,33,10
+EB 4101-22,Bhiwandi,A,1000,0
+EB 4101-22,Ahmedabad,A,0,0
+EB 4101-22,Delhi,A,1450,0
+EB 4101-45,Bhiwandi,A,200,0
+EB 4101-45,Ahmedabad,A,1600,5
+EB 4101-45,Delhi,A,400,5
+EB 4110-22,Bhiwandi,A,200,0
+EB 4110-22,Ahmedabad,A,1150,5
+EB 4110-22,Delhi,A,500,10
+EB 4110-45,Bhiwandi,A,1700,5
+EB 4110-45,Ahmedabad,A,1950,0
+EB 4110-45,Delhi,A,1750,5
+EB 4115-22,Bhiwandi,A,300,0
+EB 4115-22,Ahmedabad,A,800,0
+EB 4115-22,Delhi,A,300,0
+EB 4115-45,Bhiwandi,A,850,5
+EB 4115-45,Ahmedabad,A,1900,0
+EB 4115-45,Delhi,A,1050,0
+EB 4130-22,Bhiwandi,A,2000,5
+EB 4130-22,Ahmedabad,A,1600,10
+EB 4130-22,Delhi,A,800,0
+EB 4130-45,Bhiwandi,A,250,10
+EB 4130-45,Ahmedabad,A,850,0
+EB 4130-45,Delhi,A,0,0
+EB 5101-22,Bhiwandi,A,1050,0
+EB 5101-22,Ahmedabad,A,2000,5
+EB 5101-22,Delhi,A,500,10
+EB 5101-45,Bhiwandi,A,1750,10
+EB 5101-45,Ahmedabad,A,1750,0
+EB 5101-45,Delhi,A,350,0
+PLY710-18,Bhiwandi,A,200,0
+PLY710-18,Ahmedabad,A,94,0
+PLY710-18,Ahmedabad,R,5,0
+PLY710-18,Delhi,A,110,0
+PLY710-12,Bhiwandi,A,78,0
+PLY710-12,Ahmedabad,A,91,0
+PLY710-12,Delhi,A,170,5
+PLY710-6,Bhiwandi,A,143,0
+PLY710-6,Bhiwandi,R,2,0
+PLY710-6,Ahmedabad,A,60,0
+PLY710-6,Delhi,A,105,0
+DL 4107 SF,Bhiwandi,R,20,0

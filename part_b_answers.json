@@ -1,0 +1,407 @@
+[
+  {
+    "question": "Net sales value and quantity by category for FY 2025-26.",
+    "answerable": true,
+    "answer": "Net sales FY 2025-26 (invoices minus credit notes; branch transfers and internal-depot documents excluded), by category:\n- ASA Acrotech: INR 1,29,88,400 | 4,738 sheets\n- Acrylic ACRO+: INR 3,00,65,300 | 8,401 sheets\n- Edge Banding: INR 46,35,840 | 1,92,540 metres\n- Laminate: INR 2,66,94,950 | 20,973 sheets\n- Plywood: INR 73,66,000 | 3,304 sheets\nTotal value across categories: INR 8,17,50,490 (rupees can be added; quantities are NOT added across categories - edge banding is in metres).",
+    "queries": [
+      {
+        "title": "Net sales by category (invoices + credit notes; branch transfers excluded)",
+        "sql": "SELECT category, unit,\n       ROUND(SUM(qty), 2)         AS net_qty,\n       ROUND(SUM(amount_inr), 2)  AS net_sales_inr,\n       ROUND(SUM(CASE WHEN doc_type = 'invoice' THEN amount_inr ELSE 0 END), 2)     AS invoices_inr,\n       ROUND(SUM(CASE WHEN doc_type = 'credit_note' THEN amount_inr ELSE 0 END), 2) AS credit_notes_inr\nFROM net_sales\nWHERE doc_date BETWEEN '2025-04-01' AND '2026-03-31'\nGROUP BY category, unit\nORDER BY category",
+        "columns": [
+          "category",
+          "unit",
+          "net_qty",
+          "net_sales_inr",
+          "invoices_inr",
+          "credit_notes_inr"
+        ],
+        "rows": [
+          [
+            "ASA Acrotech",
+            "sheet",
+            4738.0,
+            12988400.0,
+            12988400.0,
+            0.0
+          ],
+          [
+            "Acrylic ACRO+",
+            "sheet",
+            8401.0,
+            30065300.0,
+            30135300.0,
+            -70000.0
+          ],
+          [
+            "Edge Banding",
+            "metre",
+            192540.0,
+            4635840.0,
+            4644500.0,
+            -8660.0
+          ],
+          [
+            "Laminate",
+            "sheet",
+            20973.0,
+            26694950.0,
+            26769800.0,
+            -74850.0
+          ],
+          [
+            "Plywood",
+            "sheet",
+            3304.0,
+            7366000.0,
+            7401400.0,
+            -35400.0
+          ]
+        ]
+      },
+      {
+        "title": "Documents excluded from net sales (not real dealer sales)",
+        "sql": "SELECT doc_type, dealer_id, COUNT(*) AS docs, ROUND(SUM(amount_inr),2) AS amount_inr\n               FROM sales\n               WHERE doc_date BETWEEN '2025-04-01' AND '2026-03-31'\n                 AND (doc_type = 'branch_transfer' OR dealer_id NOT IN (SELECT dealer_id FROM dealers))\n               GROUP BY doc_type, dealer_id ORDER BY doc_type, dealer_id",
+        "columns": [
+          "doc_type",
+          "dealer_id",
+          "docs",
+          "amount_inr"
+        ],
+        "rows": [
+          [
+            "branch_transfer",
+            "DEPOT-AHD",
+            9,
+            1019300.0
+          ],
+          [
+            "branch_transfer",
+            "DEPOT-DEL",
+            9,
+            1882550.0
+          ],
+          [
+            "credit_note",
+            "DEPOT-AHD",
+            1,
+            -6400.0
+          ]
+        ]
+      }
+    ],
+    "notes": []
+  },
+  {
+    "question": "Top 5 dealers by net sales value in FY 2025-26.",
+    "answerable": true,
+    "answer": "Top 5 dealers by net sales value, FY 2025-26:\n1. D011 Mahavir Ply & Hardware (Mumbai): INR 84,63,150\n2. D002 Laxmi Laminates (Pune): INR 80,69,100\n3. D005 Jay Ambe Ply Centre (Surat): INR 74,56,600\n4. D007 Gupta Plywood Mart (Gurugram): INR 69,85,500\n5. D006 Sharma Board House (Delhi): INR 68,40,800\n(value in rupees can be ranked across categories; the second table gives each dealer's quantity per category and they are never added together.)",
+    "queries": [
+      {
+        "title": "Top 5 dealers by net sales value (rupees can be added across categories)",
+        "sql": "SELECT d.dealer_id, d.dealer_name, d.city,\n       ROUND(SUM(n.amount_inr), 2) AS net_sales_inr\nFROM net_sales n JOIN dealers d ON d.dealer_id = n.dealer_id\nWHERE n.doc_date BETWEEN '2025-04-01' AND '2026-03-31'\nGROUP BY d.dealer_id, d.dealer_name, d.city\nORDER BY net_sales_inr DESC, d.dealer_id\nLIMIT 5",
+        "columns": [
+          "dealer_id",
+          "dealer_name",
+          "city",
+          "net_sales_inr"
+        ],
+        "rows": [
+          [
+            "D011",
+            "Mahavir Ply & Hardware",
+            "Mumbai",
+            8463150.0
+          ],
+          [
+            "D002",
+            "Laxmi Laminates",
+            "Pune",
+            8069100.0
+          ],
+          [
+            "D005",
+            "Jay Ambe Ply Centre",
+            "Surat",
+            7456600.0
+          ],
+          [
+            "D007",
+            "Gupta Plywood Mart",
+            "Gurugram",
+            6985500.0
+          ],
+          [
+            "D006",
+            "Sharma Board House",
+            "Delhi",
+            6840800.0
+          ]
+        ]
+      },
+      {
+        "title": "Same dealers split by category (quantities are NOT added across categories)",
+        "sql": "SELECT n.dealer_id, n.category, n.unit,\n       ROUND(SUM(n.qty), 2) AS net_qty, ROUND(SUM(n.amount_inr), 2) AS net_sales_inr\nFROM net_sales n\nWHERE n.doc_date BETWEEN '2025-04-01' AND '2026-03-31' AND n.dealer_id IN ('D011','D002','D005','D007','D006')\nGROUP BY n.dealer_id, n.category, n.unit\nORDER BY n.dealer_id, n.category",
+        "columns": [
+          "dealer_id",
+          "category",
+          "unit",
+          "net_qty",
+          "net_sales_inr"
+        ],
+        "rows": [
+          [
+            "D002",
+            "ASA Acrotech",
+            "sheet",
+            572.0,
+            1575400.0
+          ],
+          [
+            "D002",
+            "Acrylic ACRO+",
+            "sheet",
+            981.0,
+            3556000.0
+          ],
+          [
+            "D002",
+            "Edge Banding",
+            "metre",
+            13200.0,
+            329300.0
+          ],
+          [
+            "D002",
+            "Laminate",
+            "sheet",
+            1622.0,
+            2038400.0
+          ],
+          [
+            "D002",
+            "Plywood",
+            "sheet",
+            232.0,
+            570000.0
+          ],
+          [
+            "D005",
+            "ASA Acrotech",
+            "sheet",
+            491.0,
+            1350100.0
+          ],
+          [
+            "D005",
+            "Acrylic ACRO+",
+            "sheet",
+            834.0,
+            2968200.0
+          ],
+          [
+            "D005",
+            "Edge Banding",
+            "metre",
+            17050.0,
+            402100.0
+          ],
+          [
+            "D005",
+            "Laminate",
+            "sheet",
+            1626.0,
+            2057500.0
+          ],
+          [
+            "D005",
+            "Plywood",
+            "sheet",
+            306.0,
+            678700.0
+          ],
+          [
+            "D006",
+            "ASA Acrotech",
+            "sheet",
+            288.0,
+            775200.0
+          ],
+          [
+            "D006",
+            "Acrylic ACRO+",
+            "sheet",
+            766.0,
+            2736600.0
+          ],
+          [
+            "D006",
+            "Edge Banding",
+            "metre",
+            20750.0,
+            489700.0
+          ],
+          [
+            "D006",
+            "Laminate",
+            "sheet",
+            1762.0,
+            2227700.0
+          ],
+          [
+            "D006",
+            "Plywood",
+            "sheet",
+            256.0,
+            611600.0
+          ],
+          [
+            "D007",
+            "ASA Acrotech",
+            "sheet",
+            325.0,
+            919400.0
+          ],
+          [
+            "D007",
+            "Acrylic ACRO+",
+            "sheet",
+            857.0,
+            3089200.0
+          ],
+          [
+            "D007",
+            "Edge Banding",
+            "metre",
+            15850.0,
+            381200.0
+          ],
+          [
+            "D007",
+            "Laminate",
+            "sheet",
+            1496.0,
+            1919200.0
+          ],
+          [
+            "D007",
+            "Plywood",
+            "sheet",
+            326.0,
+            676500.0
+          ],
+          [
+            "D011",
+            "ASA Acrotech",
+            "sheet",
+            522.0,
+            1446300.0
+          ],
+          [
+            "D011",
+            "Acrylic ACRO+",
+            "sheet",
+            838.0,
+            3106400.0
+          ],
+          [
+            "D011",
+            "Edge Banding",
+            "metre",
+            18900.0,
+            453600.0
+          ],
+          [
+            "D011",
+            "Laminate",
+            "sheet",
+            1833.0,
+            2338350.0
+          ],
+          [
+            "D011",
+            "Plywood",
+            "sheet",
+            506.0,
+            1118500.0
+          ]
+        ]
+      }
+    ],
+    "notes": []
+  },
+  {
+    "question": "Which dealers have not bought anything on or after 1 September 2026?",
+    "answerable": true,
+    "answer": "3 of 12 dealers have NOT bought anything on or after 2026-09-01:\n- D003 Om Sai Interiors Hub (Nashik), account credit_hold: last purchase 2026-08-12\n- D010 Royal Surfaces (Vadodara), account inactive: last purchase 2026-08-13\n- D012 New India Laminates (Jaipur), account active: last purchase 2026-08-25",
+    "queries": [
+      {
+        "title": "Dealers with no purchase (invoice) on or after 2026-09-01",
+        "sql": "SELECT d.dealer_id, d.dealer_name, d.city, d.status AS account_status,\n       MAX(CASE WHEN s.doc_type = 'invoice' THEN s.doc_date END) AS last_purchase_date\nFROM dealers d LEFT JOIN sales s ON s.dealer_id = d.dealer_id\nGROUP BY d.dealer_id, d.dealer_name, d.city, d.status\nHAVING last_purchase_date IS NULL OR last_purchase_date < '2026-09-01'\nORDER BY d.dealer_id",
+        "columns": [
+          "dealer_id",
+          "dealer_name",
+          "city",
+          "account_status",
+          "last_purchase_date"
+        ],
+        "rows": [
+          [
+            "D003",
+            "Om Sai Interiors Hub",
+            "Nashik",
+            "credit_hold",
+            "2026-08-12"
+          ],
+          [
+            "D010",
+            "Royal Surfaces",
+            "Vadodara",
+            "inactive",
+            "2026-08-13"
+          ],
+          [
+            "D012",
+            "New India Laminates",
+            "Jaipur",
+            "active",
+            "2026-08-25"
+          ]
+        ]
+      }
+    ],
+    "notes": []
+  },
+  {
+    "question": "What is our profit margin on plywood?",
+    "answerable": false,
+    "answer": "The profit margin on plywood CANNOT be calculated from the data provided. Margin = (net sales - cost of goods sold) / net sales, and no file contains a cost or purchase price: sales.csv has only doc_no, doc_date, doc_type, dealer_id, state, item_code, category, qty, unit, amount_inr; catalogue.csv rate_inr is the selling rate. To compute it we need cost per sheet (or per item). What we can state is the revenue side, below - no margin figure is made up.",
+    "queries": [
+      {
+        "title": "Net sales by category (invoices + credit notes; branch transfers excluded)",
+        "sql": "SELECT category, unit,\n       ROUND(SUM(qty), 2)         AS net_qty,\n       ROUND(SUM(amount_inr), 2)  AS net_sales_inr,\n       ROUND(SUM(CASE WHEN doc_type = 'invoice' THEN amount_inr ELSE 0 END), 2)     AS invoices_inr,\n       ROUND(SUM(CASE WHEN doc_type = 'credit_note' THEN amount_inr ELSE 0 END), 2) AS credit_notes_inr\nFROM net_sales\nWHERE doc_date BETWEEN '2025-04-01' AND '2026-11-30' AND category = 'Plywood'\nGROUP BY category, unit\nORDER BY category",
+        "columns": [
+          "category",
+          "unit",
+          "net_qty",
+          "net_sales_inr",
+          "invoices_inr",
+          "credit_notes_inr"
+        ],
+        "rows": [
+          [
+            "Plywood",
+            "sheet",
+            5229.0,
+            11480950.0,
+            11547400.0,
+            -66450.0
+          ]
+        ]
+      }
+    ],
+    "notes": [
+      "No period given - used all data (2025-04-01 to 2026-11-30).",
+      "Not calculated: missing input = cost price per item."
+    ]
+  }
+]

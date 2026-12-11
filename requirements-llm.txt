@@ -1,0 +1,8 @@
+-r requirements.txt
+langchain-core
+langchain-anthropic
+langchain-openai
+pydantic
+langfuse
+fastapi
+uvicorn

@@ -1,0 +1,13 @@
+dealer_id,dealer_name,city,state,supplying_depot,whatsapp_number,status
+D001,Shree Ganesh Plywood,Thane,Maharashtra,Bhiwandi,+919800000001,active
+D002,Laxmi Laminates,Pune,Maharashtra,Bhiwandi,+919800000002,active
+D003,Om Sai Interiors Hub,Nashik,Maharashtra,Bhiwandi,+919800000003,credit_hold
+D004,Patel Decor,Ahmedabad,Gujarat,Ahmedabad,+919800000004,active
+D005,Jay Ambe Ply Centre,Surat,Gujarat,Ahmedabad,+919800000005,active
+D006,Sharma Board House,Delhi,Delhi,Delhi,+919800000006,active
+D007,Gupta Plywood Mart,Gurugram,Haryana,Delhi,+919800000007,active
+D008,Krishna Timber & Laminates,Noida,Uttar Pradesh,Delhi,+919800000008,active
+D009,Shree Ganesh Timber,Kalyan,Maharashtra,Bhiwandi,+919800000009,active
+D010,Royal Surfaces,Vadodara,Gujarat,Ahmedabad,+919800000010,inactive
+D011,Mahavir Ply & Hardware,Mumbai,Maharashtra,Bhiwandi,+919800000011,active
+D012,New India Laminates,Jaipur,Rajasthan,Delhi,+919800000012,active
